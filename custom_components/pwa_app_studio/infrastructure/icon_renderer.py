@@ -314,8 +314,8 @@ def _rasterize_svg_mask(path_d: str, size: int) -> Image.Image:
                 xs.append(x0 + t * (x1 - x0))
         xs.sort()
         for idx in range(0, len(xs) - 1, 2):
-            lx = max(0, int(round(xs[idx])))
-            rx = min(size - 1, int(round(xs[idx + 1])))
+            lx = max(0, round(xs[idx]))
+            rx = min(size - 1, round(xs[idx + 1]))
             if rx >= lx:
                 draw.line([(lx, row), (rx, row)], fill=255)
     return mask

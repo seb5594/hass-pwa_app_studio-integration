@@ -72,7 +72,7 @@ class PwaAppService:
                 raise KeyError(f"Unknown PWA app_id: {app_id}")
 
             existing = deepcopy(existing)
-            if "slug" in payload and payload["slug"]:
+            if payload.get("slug"):
                 candidate = validate_slug(str(payload["slug"]))
                 if candidate != existing.slug:
                     for other in self._apps.values():
