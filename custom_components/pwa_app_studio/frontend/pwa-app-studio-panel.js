@@ -987,6 +987,14 @@ class PwaAppStudioPanel extends HTMLElement {
         .install-hint { font-size:.875rem; line-height:1.5; }
         .access-user { display:flex; align-items:center; gap:10px; }
         .editor-pane input,.editor-pane select { min-width:0; }
+        .seb-footer { padding:18px 24px 24px; text-align:center; font-size:.8rem; line-height:1.6; color:var(--secondary-text-color); }
+        .seb-footer-actions, .seb-footer-attribution { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 12px; }
+        .seb-footer-attribution { margin-top:10px; }
+        .seb-footer a { color:inherit; text-decoration:none; }
+        .seb-footer a:hover, .seb-footer a:focus-visible { text-decoration:underline; }
+        .seb-footer .seb-footer-button { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:6px 12px; border:1px solid currentColor; border-radius:999px; }
+        @media (max-width:700px) { .seb-footer { padding:16px 14px 20px; } .seb-footer-actions, .seb-footer-attribution { flex-direction:column; align-items:stretch; } }
+
       </style>
 
       <div class="topbar">
@@ -1075,6 +1083,16 @@ class PwaAppStudioPanel extends HTMLElement {
           `<button data-pane-target="${key}" aria-pressed="${this._mobilePane === key}"><ha-icon icon="mdi:${icon}"></ha-icon>${label}</button>`
         ).join("")}
       </nav>
+      <footer class="seb-footer" aria-label="Application information">
+        <div class="seb-footer-actions">
+          <a class="seb-footer-button" href="https://github.com/seb5594/Home-Assistant-Hub" target="_blank" rel="noopener noreferrer">Take a look at my other Home Assistant Projects!</a>
+          <a class="seb-footer-button" href="https://PayPal.me/seb5594" target="_blank" rel="noopener noreferrer">☕ Support my work 🍺</a>
+        </div>
+        <div class="seb-footer-attribution">
+          <a href="https://github.com/seb5594/hass-pwa_app_studio-integration" target="_blank" rel="noopener noreferrer">Application developed by seb5594 (Sebastian Schmidt)</a>
+          <a href="https://github.com/seb5594" target="_blank" rel="noopener noreferrer">Made with ❤️‍🔥 in Germany 🇩🇪</a>
+        </div>
+      </footer>
     `;
 
     this._bindEvents();
