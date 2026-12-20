@@ -263,7 +263,7 @@ class PwaAppStudioRunnerPanel extends HTMLElement {
           border-radius: 12px;
           padding: 16px;
         }
-        footer { padding:12px 16px; text-align:center; }
+        footer { padding:12px 16px; text-align:center; }\n        .app-footer { display:grid; gap:12px; }\n        .app-footer-actions, .app-footer-attribution { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 12px; }\n        .app-footer a { color:inherit; font-size:.8rem; line-height:1.5; text-underline-offset:3px; }\n        .app-footer-button { border:1px solid var(--divider-color, rgba(255,255,255,0.12)); border-radius:999px; padding:6px 12px; text-decoration:none; }\n        @media (max-width:560px) { .app-footer-actions, .app-footer-attribution { flex-direction:column; align-items:stretch; } }
         footer a { color:inherit; font-size:.8rem; line-height:1.5; text-underline-offset:3px; }
         .err-card {
           color: #fca5a5;
@@ -291,9 +291,16 @@ class PwaAppStudioRunnerPanel extends HTMLElement {
           ? `<div style="padding:16px"><div class="err-card">${this._esc(this._error)}</div></div>`
           : `<div id="cards-stage"></div>`
       }
-      ${!embedded && studioVersion ? `<footer><a href="https://github.com/seb5594" target="_blank" rel="noopener noreferrer">
-        App ${this._esc(studioVersion)} developed by seb5594 (Sebastian Schmidt)<br>
-        Made with ❤️ in Germany 🇩🇪</a></footer>` : ""}
+      ${!embedded && studioVersion ? `<footer class="app-footer" role="contentinfo">
+        <div class="app-footer-actions">
+          <a class="app-footer-button" href="https://github.com/seb5594/Home-Assistant-Hub" target="_blank" rel="noopener noreferrer">Take a look at my other Home Assistant Projects!</a>
+          <a class="app-footer-button" href="https://PayPal.me/seb5594" target="_blank" rel="noopener noreferrer">☕ Support my work 🍺</a>
+        </div>
+        <div class="app-footer-attribution">
+          <a href="https://github.com/seb5594/hass-pwa_app_studio-integration" target="_blank" rel="noopener noreferrer">Application developed by seb5594 (Sebastian Schmidt)</a>
+          <a href="https://github.com/seb5594" target="_blank" rel="noopener noreferrer">Made with ❤️‍🔥 in Germany 🇩🇪</a>
+        </div>
+      </footer>` : ""}
     `;
 
     this.shadowRoot.querySelectorAll(".tab-btn").forEach((btn) => {

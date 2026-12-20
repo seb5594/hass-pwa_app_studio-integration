@@ -46,6 +46,13 @@ class PwaAppStudioConnectPanel extends HTMLElement {
         button.primary { background:#2058cf; color:white; border-color:#2058cf; }
         button:disabled { opacity:.6; }
         [hidden] { display:none !important; }
+        .seb-footer { max-width:32rem; margin:1.5rem auto 0; padding:18px 0 4px; text-align:center; font-size:.8rem; line-height:1.6; color:var(--secondary-text-color); }
+        .seb-footer-actions, .seb-footer-attribution { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 12px; }
+        .seb-footer-attribution { margin-top:10px; }
+        .seb-footer a { color:inherit; text-decoration:none; }
+        .seb-footer a:hover, .seb-footer a:focus-visible { text-decoration:underline; }
+        .seb-footer .seb-footer-button { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:6px 12px; border:1px solid currentColor; border-radius:999px; }
+        @media (max-width:560px) { .seb-footer-actions, .seb-footer-attribution { flex-direction:column; align-items:stretch; } }
       </style>
       <main>
         <h1>${t("pairing_panel_title")}</h1>
@@ -68,6 +75,16 @@ class PwaAppStudioConnectPanel extends HTMLElement {
           <button id="back">${t("pairing_back")}</button>
         </section>
         <p id="status" role="status"></p>
+        <footer class="seb-footer" aria-label="Application information">
+          <div class="seb-footer-actions">
+            <a class="seb-footer-button" href="https://github.com/seb5594/Home-Assistant-Hub" target="_blank" rel="noopener noreferrer">Take a look at my other Home Assistant Projects!</a>
+            <a class="seb-footer-button" href="https://PayPal.me/seb5594" target="_blank" rel="noopener noreferrer">☕ Support my work 🍺</a>
+          </div>
+          <div class="seb-footer-attribution">
+            <a href="https://github.com/seb5594/hass-pwa_app_studio-integration" target="_blank" rel="noopener noreferrer">Application developed by seb5594 (Sebastian Schmidt)</a>
+            <a href="https://github.com/seb5594" target="_blank" rel="noopener noreferrer">Made with ❤️‍🔥 in Germany 🇩🇪</a>
+          </div>
+        </footer>
       </main>`;
     const form = sr.querySelector("form");
     const input = form.elements.code;
